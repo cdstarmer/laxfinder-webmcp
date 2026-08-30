@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaxFinder | College Lacrosse Program Finder</title>
+  <meta name="description" content="Run the 12-program LaxFinder WebMCP development and testing fixture. Filter by gender, division, state, academic interest, and school.">
+  <link rel="canonical" href="https://laxfinder.creatorsdomain.net/">
+  <meta property="og:title" content="LaxFinder">
+  <meta property="og:description" content="A 12-program development and testing fixture for the LaxFinder WebMCP implementation.">
+  <meta property="og:image" content="https://laxfinder.creatorsdomain.net/images/laxfinder-social-card.png?v=desktop-map-first-social-map-1">
+  <meta property="og:image:secure_url" content="https://laxfinder.creatorsdomain.net/images/laxfinder-social-card.png?v=desktop-map-first-social-map-1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LaxFinder WebMCP development and testing fixture.">
+  <meta property="og:url" content="https://laxfinder.creatorsdomain.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Opportunity Pathway&trade;">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LaxFinder">
+  <meta name="twitter:description" content="A 12-program development and testing fixture for the LaxFinder WebMCP implementation.">
+  <meta name="twitter:image" content="https://laxfinder.creatorsdomain.net/images/laxfinder-social-card.png?v=desktop-map-first-social-map-1">
+  <meta name="twitter:image:alt" content="LaxFinder WebMCP development and testing fixture.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CZMJ9048JT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CZMJ9048JT');
+  </script>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+  >
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+  >
+  <link rel="stylesheet" href="styles.css?v=advisor-milestone-1-review-1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <h1>LaxFinder</h1>
+      <p class="brand-support">An Opportunity Pathway&trade; Tool</p>
+      <p class="brand-description">Development/testing fixture: 12 representative college lacrosse programs.</p>
+    </div>
+    <a href="https://creatorsdomain.net/opportunity/">Creators Domain</a>
+  </header>
+
+  <main class="map-shell">
+    <section class="filter-panel" aria-label="Program filters">
+      <div class="desktop-filter-bar">
+        <button
+          class="filter-toggle"
+          id="desktop-filter-toggle"
+          type="button"
+          aria-label="Open program filters"
+          aria-expanded="false"
+          aria-controls="filter-controls"
+        >
+          Filters
+        </button>
+        <button
+          class="advisor-entry-button"
+          id="advisor-open-desktop"
+          type="button"
+          aria-label="Ask the LaxFinder Advisor"
+          aria-expanded="false"
+          aria-controls="advisor-panel"
+        >
+          Ask Advisor
+        </button>
+        <p id="desktop-filter-count" aria-live="polite">Loading programs...</p>
+      </div>
+      <div class="mobile-filter-bar">
+        <button
+          class="filter-toggle"
+          id="filter-toggle"
+          type="button"
+          aria-label="Open program filters"
+          aria-expanded="false"
+          aria-controls="filter-controls"
+        >
+          Filters
+        </button>
+        <button
+          class="advisor-entry-button"
+          id="advisor-open-mobile"
+          type="button"
+          aria-label="Ask the LaxFinder Advisor"
+          aria-expanded="false"
+          aria-controls="advisor-panel"
+        >
+          Ask Advisor
+        </button>
+        <p id="mobile-filter-count" aria-live="polite">Loading programs...</p>
+      </div>
+      <div class="desktop-filter-panel-header">
+        <h2 id="desktop-filter-panel-title">Program Filters</h2>
+        <button class="desktop-close-filters-button" id="desktop-close-filters" type="button">Close Filters</button>
+      </div>
+      <div class="school-search">
+        <label for="school-search-input">
+          <span>School</span>
+        </label>
+        <input
+          id="school-search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Search school name"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="school-suggestions"
+        >
+        <div class="school-suggestions" id="school-suggestions" role="listbox" hidden></div>
+      </div>
+      <div class="filter-grid" id="filter-controls">
+        <label>
+          <span>Gender</span>
+          <select id="filter-gender">
+            <option value="">All genders</option>
+          </select>
+        </label>
+        <label>
+          <span>Division</span>
+          <select id="filter-division">
+            <option value="">All divisions</option>
+          </select>
+        </label>
+        <label>
+          <span>State</span>
+          <select id="filter-state">
+            <option value="">All states</option>
+          </select>
+        </label>
+        <label>
+          <span>Academic Theme</span>
+          <select id="filter-academic-theme">
+            <option value="">All themes</option>
+          </select>
+        </label>
+      </div>
+      <div class="filter-footer">
+        <p id="filter-count">Loading programs...</p>
+        <div class="filter-buttons">
+          <button id="clear-filters" type="button">Clear Filters</button>
+          <button class="close-filters-button" id="close-filters" type="button">Close Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="empty-state" id="empty-state" hidden>
+      No programs match those filters yet. Try removing one filter.
+    </div>
+
+    <div id="map" aria-label="College lacrosse program map"></div>
+
+    <aside class="details-panel" id="details-panel" aria-live="polite" aria-hidden="true">
+      <button class="details-close" id="details-close" type="button" aria-label="Close school details">&times;</button>
+      <div id="details-content"></div>
+    </aside>
+
+    <aside
+      class="advisor-panel"
+      id="advisor-panel"
+      aria-hidden="true"
+      aria-labelledby="advisor-title"
+      aria-describedby="advisor-introduction"
+    >
+      <header class="advisor-header">
+        <div>
+          <p class="advisor-eyebrow">Optional guided search</p>
+          <h2 id="advisor-title" tabindex="-1">LaxFinder Advisor</h2>
+        </div>
+        <div class="advisor-header-actions">
+          <button
+            id="advisor-minimize"
+            type="button"
+            aria-label="Minimize LaxFinder Advisor"
+            aria-expanded="true"
+            aria-controls="advisor-content"
+          >&minus;</button>
+          <button id="advisor-close" type="button" aria-label="Close LaxFinder Advisor">&times;</button>
+        </div>
+      </header>
+
+      <div class="advisor-content" id="advisor-content">
+        <section class="advisor-welcome" aria-labelledby="advisor-welcome-title">
+          <h3 id="advisor-welcome-title">Meet the LaxFinder Advisor</h3>
+          <p id="advisor-introduction">
+            Describe the lacrosse opportunity you would like to explore. The Advisor will help use available Finder filters while keeping every choice visible and editable.
+          </p>
+          <p class="advisor-limit-note">The Advisor will use only information available in the LaxFinder.</p>
+        </section>
+
+        <section class="advisor-examples" aria-labelledby="advisor-examples-title">
+          <h3 id="advisor-examples-title">Try an example</h3>
+          <div class="advisor-example-list">
+            <button type="button" data-advisor-example="Women's programs in Colorado">Women&rsquo;s programs in Colorado</button>
+            <button type="button" data-advisor-example="Men's MCLA Division 1 programs">Men&rsquo;s MCLA Division 1 programs</button>
+          </div>
+        </section>
+
+        <form class="advisor-form" id="advisor-form">
+          <label for="advisor-prompt">What would you like to explore?</label>
+          <textarea
+            id="advisor-prompt"
+            rows="4"
+            placeholder="Describe the programs you would like to explore"
+          ></textarea>
+          <button class="advisor-submit" type="submit">Ask Advisor</button>
+          <p class="advisor-form-error" id="advisor-form-error" role="alert" hidden></p>
+        </form>
+
+        <section class="advisor-exchange" id="advisor-exchange" aria-labelledby="advisor-response-title" hidden>
+          <h3 id="advisor-response-title">Advisor response</h3>
+          <p class="advisor-submitted-request"><strong>You:</strong> <span id="advisor-submitted-request"></span></p>
+          <p class="advisor-processing" id="advisor-processing" role="status" aria-live="polite" hidden></p>
+          <div id="advisor-response" role="status" aria-live="polite" hidden></div>
+          <div class="advisor-clarification" id="advisor-clarification" hidden>
+            <p id="advisor-clarification-question"></p>
+            <div id="advisor-clarification-options"></div>
+          </div>
+        </section>
+
+        <section class="advisor-actions" aria-labelledby="advisor-actions-title">
+          <div class="advisor-actions-heading">
+            <h3 id="advisor-actions-title">Actions Taken</h3>
+            <button id="advisor-clear-filters" type="button">Clear Filters</button>
+          </div>
+          <p id="advisor-actions-empty">No filters have been applied by the Advisor yet.</p>
+          <div id="advisor-actions-groups" hidden></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Please verify all information directly with each institution.
+    </p>
+  </footer>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="advisor-translation.js?v=advisor-end-to-end-review-1"></script>
+  <script src="finder-advisor-adapter.js?v=advisor-end-to-end-review-1"></script>
+  <script src="advisor-browser-integration.js?v=advisor-end-to-end-review-1"></script>
+  <script src="advisor-ui.js?v=advisor-end-to-end-review-1"></script>
+  <script src="webmcp-tools.js?v=webmcp-mvp-1"></script>
+  <script src="app-wcla-batch-3.js?v=advisor-end-to-end-review-1"></script>
+</body>
+</html>

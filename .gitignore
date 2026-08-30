@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local Netlify state
+.netlify/
+
+# Logs and test output
+*.log
+logs/
+coverage/
+test-results/
+playwright-report/
+
+# Temporary/local artifacts
+.local-server-pid
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Deployment archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Generated screenshots and recordings
+screenshots/
+videos/
+*.webm
+*.mp4
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Internal recovery/deployment-review documents
+LAXFINDER_*_REPORT.md
+LAXFINDER_*_CHECKPOINT.md
